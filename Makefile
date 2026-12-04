@@ -12,7 +12,7 @@ env-down:
 env-cleanup:
 	@read -p "Do you want to clean up the volume files? (y/N): " ans; \
 	if [ "$$ans" = "y" ]; then \
-		docker compose down --volumes && \
+		docker compose down checklist-postgres port-forwarder && \
 		rm -rf out/pgdata && \
 		echo "Volume files are cleaned up."; \
 	else \
@@ -28,10 +28,10 @@ migrate-create:
 		create -ext sql -dir /migrations -seq "$(seq)"
 
 migrate-up:
-	@make migrate-action action=up
+	@$(MAKE) migrate-action action=up
 
 migrate-down:
-	@make migrate-action action=down
+	@$(MAKE) migrate-action action=down
 	
 migrate-action:
 	@if [ -z "$(action)" ]; then \
@@ -48,3 +48,9 @@ env-port-forward:
 
 env-port-close:
 	@docker compose down port-forwarder
+
+checklist-run:
+	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
+	export POSTGRES_HOST=127.0.0.1 && \
+	go mod tidy && \
+	go run cmd/checklist/main.go
