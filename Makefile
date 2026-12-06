@@ -13,7 +13,7 @@ env-cleanup:
 	@read -p "Do you want to clean up the volume files? (y/N): " ans; \
 	if [ "$$ans" = "y" ]; then \
 		docker compose down checklist-postgres port-forwarder && \
-		rm -rf out/pgdata && \
+		rm -rf ${PROJECT_ROOT}/pgdata && \
 		echo "Volume files are cleaned up."; \
 	else \
 		echo "Cleanup cancelled."; \
@@ -53,4 +53,4 @@ checklist-run:
 	@export LOGGER_FOLDER=${PROJECT_ROOT}/out/logs && \
 	export POSTGRES_HOST=127.0.0.1 && \
 	go mod tidy && \
-	go run cmd/checklist/main.go
+	go run ${PROJECT_ROOT}/cmd/checklist/main.go

@@ -52,8 +52,8 @@ func main() {
 		logger,
 		core_http_middleware.RequestId(),
 		core_http_middleware.Logger(logger),
-		core_http_middleware.Panic(),
 		core_http_middleware.Trace(),
+		core_http_middleware.Panic(),
 	)
 
 	apiVerionRouter := core_http_server.NewAPIVerison(core_http_server.ApiVersion1)
